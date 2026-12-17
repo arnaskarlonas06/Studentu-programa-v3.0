@@ -1,4 +1,5 @@
 #include "studentas.h"
+#include "skaiciavimai_dll.h"
 #include <sstream>
 #include <stdexcept>
 #include <utility>
@@ -55,21 +56,23 @@ void studentas::setEgzaminas(int egzaminas){
     egzaminas_ = egzaminas;
 }
 
+
 double studentas::galutinisVidurkis() const {
-    if (namudarbai_.empty()){
-        return 0.6 * egzaminas_;
+    if (namudarbai_.empty()) {
+        return skaiciuotiGalutini(0.0, egzaminas_);
     }
 
     double suma = 0.0;
 
-    for (int pazymys : namudarbai_){
+    for (int pazymys : namudarbai_) {
         suma += pazymys;
     }
 
     double vidurkis = suma / namudarbai_.size();
 
-    return 0.4 * vidurkis + 0.6 * egzaminas_;
+    return skaiciuotiGalutini(vidurkis, egzaminas_);
 }
+
 
 std::string studentas::tipas() const{
     return "Studentas";
