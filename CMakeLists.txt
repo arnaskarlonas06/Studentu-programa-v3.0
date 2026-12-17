@@ -23,3 +23,9 @@ add_executable(PirmasProjektas
 target_link_libraries(PirmasProjektas PRIVATE
     skaiciavimai
 )
+
+if(WIN32)
+    enable_language(RC)
+    target_sources(PirmasProjektas PRIVATE app.rc)
+endif()
+
