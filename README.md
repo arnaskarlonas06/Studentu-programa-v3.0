@@ -824,3 +824,92 @@ Pagrindinė programa sėkmingai sukompiliuota ir paleista. Išsaugota ankstesni�
 4. Sėkmingai patikrintas abstraktumas, paveldėjimas, polimorfizmas ir pagrindinės kopijavimo bei srautų operacijos.
 5. Išsaugota ankstesnių programos versijų veikimo logika.
 
+# Versija 3.0
+
+## Pagrindiniai pakeitimai
+
+v3.0 versija sukurta v1.5 programos pagrindu. Pagrindinis tikslas – sukurti Windows diegiklį, leidžiantį lengvai įdiegti, paleisti ir pašalinti programą.
+
+Šioje versijoje:
+- Sukurtas `Setup.exe` naudojant **Inno Setup 7.1.1**.
+- Programa diegiama į `C:\Program Files\VU\Arnas-Karlonas`.
+- Sukuriamos darbalaukio ir Start meniu nuorodos.
+- Paleidžiant programą prašoma administratoriaus teisių.
+- Programa gali būti pašalinama per Windows programų sąrašą.
+- Sukurta ir panaudota DLL biblioteka `libskaiciavimai.dll`.
+
+## Programos įdiegimas
+
+1. Atsisiųskite `Setup.exe` iš GitHub **v3.0 Release**.
+2. Paleiskite diegiklį ir patvirtinkite administratoriaus teises.
+3. Paspauskite **Next → Install → Finish**.
+
+Numatytasis diegimo aplankas:
+
+`C:\Program Files\VU\Arnas-Karlonas`
+
+Po įdiegimo programa pasiekiama darbalaukyje arba Start meniu:
+
+`VU → Arnas-Karlonas → Studentu programa v3.0`
+
+## Naudojimosi instrukcija
+
+Paleidus programą, pirmiausia pasirenkamas konteineris:
+
+- `1` – `std::vector`
+- `2` – `std::list`
+
+Toliau pasirenkama viena iš trijų studentų skirstymo strategijų: kopijavimas, perkėlimas arba optimizuotas skirstymas.
+
+Programa leidžia:
+
+1. Rankiniu būdu įvesti studentų duomenis.
+2. Nuskaityti studentus iš tekstinio failo.
+3. Sugeneruoti studentų duomenų failą.
+
+Nuskaitant duomenis iš failo galima naudoti `kursiokai.txt`. Programa apskaičiuoja galutinius pažymius, rikiuoja studentus ir skirsto juos į vargšiukus bei kietiakus.
+
+Rezultatai išsaugomi failuose `vargsiukai.txt` ir `kietiakiai.txt`.
+
+## DLL biblioteka
+
+Papildomam funkcionalumui sukurta `libskaiciavimai.dll` biblioteka.
+
+Joje realizuota funkcija:
+
+```cpp
+double skaiciuotiGalutini(double namuDarbuVidurkis, int egzaminas);
+```
+
+Funkcija apskaičiuoja galutinį pažymį:
+
+**Galutinis = 0,4 × ND vidurkis + 0,6 × egzaminas**
+
+Biblioteka prijungta per CMake ir naudojama `studentas` klasėje. Į diegiklį taip pat įtrauktos programai reikalingos MinGW DLL bibliotekos.
+
+## Programos pašalinimas
+
+Programą galima pašalinti taip:
+
+1. Paspauskite **Windows + R**.
+2. Įrašykite `appwiz.cpl`.
+3. Sąraše pasirinkite **Studentu programa v3.0**.
+4. Paspauskite **Uninstall**.
+
+Programą taip pat galima pašalinti per **Settings → Apps → Installed apps**.
+
+## Testavimo rezultatai
+
+| Patikrinimas | Rezultatas |
+|---|---|
+| `Setup.exe` sukūrimas | Sėkmingas |
+| Įdiegimas į `Program Files` | Sėkmingas |
+| Darbalaukio nuoroda | Veikia |
+| Start meniu nuoroda | Sukurta |
+| Administratoriaus teisių užklausa | Veikia |
+| DLL bibliotekos naudojimas | Veikia |
+| Programos išdiegimas | Sėkmingas |
+
+## Išvados
+
+v3.0 versijoje sukurta įdiegiama Windows programa, turinti `Setup.exe`, darbalaukio bei Start meniu nuorodas ir išdiegimo galimybę. Papildomai realizuota DLL biblioteka. Diegimas, paleidimas ir pašalinimas buvo sėkmingai patikrinti.
